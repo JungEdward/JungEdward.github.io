@@ -1,123 +1,179 @@
-/* ========== 想微調排版，先改這一區 ========== */
+/* ========== 想微調，先改這一區 ========== */
 :root {
-  --bg: #f4f4f4;              /* 頁面底色 */
-  --text: #2f2f2f;            /* 內文顏色 */
-  --link: #000;               /* 連結顏色 */
-  --font-ui: Poppins, "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;   /* 選單、首頁大標 */
-  --font-body: Sumana, "Noto Serif TC", "Songti TC", PMingLiU, Georgia, serif;                    /* 內文 */
-  --body-size: 20px;          /* 內文字級 */
-  --body-line: 30px;          /* 內文行高 */
-  --pub-size: 18px;           /* 論文清單字級 */
-  --page-width: 1120px;       /* 內容最大寬度 */
-  --cover-w: 204px;           /* 期刊封面寬 */
-  --cover-h: 250px;           /* 期刊封面高 */
-  --book-w: 247px;            /* 書封寬 */
-  --book-h: 350px;            /* 書封高 */
-  --hero-position: 82%;       /* 首頁大圖上下裁切位置：0% 看最上面，100% 看最下面 */
-  --hero-shade: .32;          /* 首頁大圖變暗程度：0 不變暗，1 全黑 */
+  /* 莫蘭迪色盤：內頁每一頁一個主色 */
+  --rose: #c6ada6;      /* About：灰粉 */
+  --sage: #abb5a4;      /* Research：灰綠 */
+  --sand: #cbbfab;      /* Teaching：灰沙 */
+  --mauve: #b7acb6;     /* Life：灰紫 */
+
+  --paper: #efeeeb;     /* 內容區底色 */
+  --line: #d3d0ca;      /* 分隔線 */
+  --ink: #32373c;       /* 主要文字 */
+  --soft: #5a6066;      /* 次要文字 */
+
+  /* 字體：標題用 Alegreya，內文用 Alegreya Sans */
+  --font-title: Alegreya, "Noto Serif TC", "Songti TC", Georgia, serif;
+  --font-text: "Alegreya Sans", "PingFang TC", "Microsoft JhengHei", "Gill Sans", sans-serif;
+  --text-size: 20px;    /* 內文字級 */
+
+  --panel-width: 290px;     /* 內頁左側欄寬度 */
+
+  --hero-position: 82%;     /* 首頁大圖上下裁切位置：0% 看最上面，100% 看最下面 */
+  --hero-shade: .32;        /* 首頁大圖變暗程度：0 不變暗，1 全黑 */
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-html { overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: #000; font: 16px/1.625 var(--font-ui); }
-img { display: block; max-width: 100%; }
-a { color: var(--link); }
-:focus-visible { outline: 2px solid #1a5fb4; outline-offset: 3px; }
+.about { --hue: var(--rose); }
+.research { --hue: var(--sage); }
+.teaching { --hue: var(--sand); }
+.life { --hue: var(--mauve); }
 
-/* ---------- 頁首與選單 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--text-size)/1.55 var(--font-text); font-variant-numeric: lining-nums; }
+h1, h2, h3, p, ul, figure, blockquote { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.nb { white-space: nowrap; }
+.skip { position: absolute; left: -999px; z-index: 2; padding: 10px 16px; background: var(--paper); }
+.skip:focus { left: 10px; top: 10px; }
+
+/* ---------- 左側欄 ---------- */
+.layout { display: grid; grid-template-columns: var(--panel-width) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+.panel { --pad: 34px; position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 44px; padding: 44px 0 34px var(--pad); background: var(--hue); }
+.name { display: block; font: 500 38px/1 var(--font-title); letter-spacing: -.01em; text-decoration: none; }
+.role { margin-top: 14px; padding-right: var(--pad); font-size: 17px; line-height: 1.4; }
+
+/* 選單：目前所在的頁面會變成內容區的底色，像書籤一樣連到右邊 */
+.panel nav a { display: block; margin-left: calc(var(--pad) * -1); padding: 8px 20px 9px var(--pad); font-size: 21px; font-weight: 500; line-height: 1.3; text-decoration: none; }
+.panel nav a:hover { background: rgb(255 255 255 / .22); }
+.panel nav a[aria-current] { background: var(--paper); font-weight: 700; }
+.panel nav small { margin-left: 4px; font-size: 14px; font-weight: 400; }
+
+.contact { margin-top: auto; padding-right: 20px; font-size: 17px; line-height: 1.75; }
+.contact a { text-decoration-thickness: 1px; text-decoration-color: rgb(50 55 60 / .4); text-underline-offset: 4px; }
+.contact a:hover { text-decoration-color: currentColor; }
+
+/* ---------- 首頁：上方選單＋整幅照片 ---------- */
+.home { background: #f4f4f4; color: #000; font-size: 16px; }
 .site-header { position: relative; background: #fff; box-shadow: 0 0 10px rgb(0 0 0 / .12); }
 .header-inner { width: 90%; margin-inline: auto; height: 54px; display: flex; align-items: center; justify-content: space-between; }
-.site-name { color: #000; font-size: 22px; font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap; }
-.nav-links { display: flex; margin: 0; padding: 0; list-style: none; }
-.nav-links a { display: block; padding: 15px 16px; color: #000; font-size: 15px; line-height: 24px; text-decoration: none; }
+.site-name { font: 600 25px/1 var(--font-title); text-decoration: none; white-space: nowrap; }
+.nav-links { display: flex; }
+.nav-links a { display: block; padding: 15px 16px; font-size: 18px; font-weight: 500; line-height: 24px; text-decoration: none; }
 .nav-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.nav-links a[aria-current] { font-weight: 500; }
 
 .menu-btn { display: none; width: 44px; height: 44px; margin: 0 -8px; padding: 10px 8px; border: 0; background: none; color: #000; cursor: pointer; }
 .menu-btn svg { display: block; width: 28px; height: 24px; }
-
 .drawer { width: 70%; max-width: 320px; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: #000; }
 .drawer::backdrop { background: rgb(0 0 0 / .75); }
 .drawer-inner { min-height: 100%; }
-.drawer-top { display: flex; align-items: center; justify-content: space-between; height: 50px; padding-inline: 20px; box-shadow: 0 0 10px rgb(0 0 0 / .1); }
+.drawer-top { display: flex; align-items: center; justify-content: space-between; height: 50px; padding-inline: 20px; box-shadow: 0 0 10px rgb(0 0 0 / .1); font-size: 18px; }
 .drawer .menu-btn { display: block; }
 .drawer .nav-links { display: block; }
 .drawer .nav-links a { padding: 12px 20px; border-bottom: 1px solid #ccc; }
 
-@media (max-width: 865px) {
-  .header-inner { height: 50px; }
-  .header-inner .nav-links { display: none; }
-  .header-inner .menu-btn { display: block; }
-}
-
-/* ---------- 首頁 ---------- */
 .hero { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; min-height: 470px; width: 100%; overflow: hidden; text-align: center; color: #fff; text-shadow: 1px 0 5px rgb(0 0 0 / .3); }
 .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--hero-position); }
 .hero::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / var(--hero-shade)); }
 .hero-text { position: relative; z-index: 1; width: 90%; }
-.hero h1 { margin: 0 0 10px; font-size: 60px; font-weight: 700; line-height: 1.4; }
-.hero p { margin: 0; font-size: 22px; line-height: 1.4; }
+.hero h1 { margin: 0 0 10px; font: 600 70px/1.2 var(--font-title); }
+.hero p { font-size: 26px; line-height: 1.4; }
 @media (max-width: 865px) {
-  .hero h1 { font-size: 28px; }
-  .hero p { font-size: 18px; }
+  .header-inner { height: 50px; }
+  .header-inner .nav-links { display: none; }
+  .header-inner .menu-btn { display: block; }
+  .hero h1 { font-size: 36px; }
+  .hero p { font-size: 20px; }
 }
 
-/* ---------- 內頁共用 ---------- */
-.page { width: 90%; max-width: var(--page-width); margin-inline: auto; padding: 58px 10px 20px; color: var(--text); font-family: var(--font-body); font-size: var(--body-size); line-height: var(--body-line); }
-.page p { margin: 0 0 30px; }
-.page h2 { margin: 0 0 30px; font: inherit; font-weight: 700; }
-.page ul.points { margin: 0 0 30px 20px; padding: 0 0 0 40px; list-style: none; }
-.page ul.points > li { position: relative; }
-.page ul.points > li::before { content: ""; position: absolute; left: -29px; top: 2px; width: 13px; height: 13px; border-radius: 50%; background: currentColor; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* ---------- 內頁 ---------- */
+.content { max-width: 900px; padding: 64px clamp(28px, 6vw, 84px) 96px; }
+.content h1 { margin-bottom: 40px; font: 500 58px/1 var(--font-title); letter-spacing: -.015em; }
+.content h2 { margin: 60px 0 8px; font: 600 27px/1.25 var(--font-title); }
+.content h3 { font: 500 23px/1.32 var(--font-title); text-wrap: pretty; }
+.content h3 a { text-decoration-color: var(--hue); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.content h3 a:hover { text-decoration-color: currentColor; }
+cite { font-style: italic; }
 
-/* ---------- About ---------- */
-.portrait { width: 285px; height: auto; aspect-ratio: 285 / 301; object-fit: cover; margin: -6px auto 24px; }
-.contact { display: flex; justify-content: center; margin: 20px 0 0; padding: 0; list-style: none; }
-.contact li { width: 125px; }
-.contact a { display: block; width: 44px; margin-inline: auto; padding: 9px; color: #000; }
-.contact svg { display: block; width: 26px; height: 26px; }
-@media (max-width: 767px) {
-  .portrait { width: min(100%, 340px); }
-  .contact { flex-direction: column; align-items: center; }
+/* 年份在左、內容在右的清單（論文、學歷） */
+.rows li { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 0 22px; padding: 20px 0; border-top: 1px solid var(--line); }
+.rows li:first-child { border-top: 0; }
+.rows .when { padding-top: 3px; }
+.when { color: var(--soft); font-size: 18px; }
+.rows p { color: var(--soft); font-size: 18px; line-height: 1.45; }
+.rows h3 + p { margin-top: 7px; }
+
+/* About */
+.bio { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; align-items: start; }
+.portrait { background: color-mix(in srgb, var(--hue) 34%, white); }
+.portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; mix-blend-mode: multiply; }   /* 讓照片的白底融入底色 */
+.bio p + p { margin-top: 18px; }
+.lead { font: 500 25px/1.4 var(--font-title); }
+
+/* Research */
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.themes section { padding: 24px 26px 28px; background: color-mix(in srgb, var(--hue) 38%, var(--paper)); }
+.content .themes h2 { margin: 0 0 10px; font-size: 24px; }
+.themes p { font-size: 19px; line-height: 1.45; }
+
+.topics { margin-top: 24px; }
+
+/* Teaching */
+.courses li { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 2px 28px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
+.courses li:first-child { border-top: 0; }
+.courses p { grid-row: 2; color: var(--soft); font-size: 18px; line-height: 1.4; }
+.courses .when { grid-column: 2; grid-row: 1 / span 2; align-self: start; padding-top: 4px; text-align: right; line-height: 1.35; }
+
+/* Life */
+.books { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; margin-top: 16px; }
+.photos { columns: 2; column-gap: 20px; margin-top: 16px; }
+.photos figure { break-inside: avoid; margin-bottom: 24px; }
+.photos img { width: 100%; }
+figcaption { margin-top: 8px; color: var(--soft); font-size: 18px; }
+blockquote { margin-top: 60px; padding: 40px; background: color-mix(in srgb, var(--hue) 38%, var(--paper)); font: italic 500 32px/1.3 var(--font-title); }
+
+/* ---------- 平板與手機 ---------- */
+@media (max-width: 1080px) {
+  .themes { grid-template-columns: 1fr; }
+  .bio { grid-template-columns: 180px minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 860px) {
+  .layout { display: block; }
+  .panel { --pad: 24px; position: static; height: auto; gap: 22px; padding: 26px 0 0; }
+  .who { padding-left: var(--pad); }
+  .role { margin-top: 8px; }
+  .panel nav ul { display: flex; padding-left: calc(var(--pad) - 14px); }
+  .panel nav a { margin: 0; padding: 9px 14px 10px; font-size: 19px; }
+  .contact { display: none; }
+
+  .content { padding: 40px 24px 64px; }
+  .content h1 { margin-bottom: 28px; font-size: 46px; }
+  .content h2 { margin-top: 46px; }
+}
+@media (max-width: 560px) {
+  .bio { grid-template-columns: 1fr; }
+  .portrait { width: 200px; }
+  .rows li { grid-template-columns: 1fr; }
+  .rows .when { padding: 0 0 2px; }
+  .courses li { grid-template-columns: 1fr; }
+  .courses p { grid-row: auto; }
+  .courses .when { grid-column: 1; grid-row: auto; padding-top: 0; text-align: left; }
+  .photos { columns: 1; }
 }
 
-/* ---------- Research ---------- */
-.note { font-size: 16px; }
-.page .note { margin-bottom: 20px; }
-.pubs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 0 0 40px; padding: 0; list-style: none; }
-.pub { display: grid; grid-template-columns: var(--cover-w) 1fr; gap: 20px; font-size: var(--pub-size); line-height: 31px; }
-.pub img { width: var(--cover-w); height: var(--cover-h); object-fit: cover; }
-.pub p { margin: 0; overflow-wrap: anywhere; }
-.pub sup { font-size: 13.5px; font-weight: 700; line-height: 0; }
-.pub .award { margin-top: 12px; font-size: 15px; font-style: italic; line-height: 17px; }
-@media (max-width: 1100px) and (min-width: 768px) {
-  .pub { grid-template-columns: calc(var(--cover-w) * .75) 1fr; }
-  .pub img { width: calc(var(--cover-w) * .75); height: calc(var(--cover-h) * .75); }
+/* 換頁時左側欄平順變色、變寬（不支援的瀏覽器會直接換頁） */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .panel { view-transition-name: panel; }
+  ::view-transition-group(panel) { animation-duration: .35s; }
 }
-@media (max-width: 767px) {
-  .pubs { grid-template-columns: 1fr; gap: 60px; }
-  .pub { display: block; }
-  .pub img { display: none; }   /* 原站手機版不顯示封面；想顯示就刪掉這行 */
+@media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
+  .panel { view-transition-name: none; }
 }
 
-/* ---------- Teaching ---------- */
-.feedback { margin: 28px 0 0; padding: 0; list-style: none; color: #000; font-size: 16.6px; font-style: italic; }
-.feedback li::before { content: "– "; }
-
-/* ---------- Life ---------- */
-.life { text-align: center; }
-.life h2 { margin: 0 0 45px; }
-.books { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; justify-items: center; margin-bottom: 20px; }
-.books img { width: var(--book-w); height: var(--book-h); object-fit: cover; }
-.photo { margin: 0 0 50px; }
-.photo img { width: 640px; height: auto; margin-inline: auto; }
-.photo.tall img { width: 550px; }
-.photo figcaption { margin-top: 20px; }
-.photo.no-caption { margin-bottom: 20px; }
-.life .quote-title { margin-bottom: 25px; }
-@media (max-width: 767px) {
-  .books { grid-template-columns: 1fr; }
+@media print {
+  .layout { display: block; }
+  .panel { position: static; height: auto; }
 }
-.courses li + li { margin-top: 14px; }
-.term { color: #000; font-size: 16.6px; font-style: italic; }

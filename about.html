@@ -5,67 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About – Yu-Heng Jung</title>
   <meta name="description" content="About Yu-Heng Jung, Ph.D. Candidate at the Evans School, University of Washington.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&amp;family=Sumana:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;1,500&amp;family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="about">
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="site-name" href="index.html">YU-HENG JUNG</a>
+  <!-- 左側欄：姓名、選單、聯絡方式（每一頁都有） -->
+  <header class="panel">
+    <div class="who">
+      <a class="name" href="index.html"><span class="nb">Yu-Heng</span> Jung</a>
+      <p class="role">Ph.D. Candidate<br>University of Washington</p>
+    </div>
     <nav aria-label="Main">
-      <ul class="nav-links">
+      <ul>
         <li><a href="about.html" aria-current="page">About</a></li>
         <li><a href="research.html">Research</a></li>
         <li><a href="teaching.html">Teaching</a></li>
-        <li><a href="files/CV.pdf">CV</a></li>
+        <li><a href="files/CV.pdf">CV <small>PDF</small></a></li>
       </ul>
     </nav>
-    <button class="menu-btn" type="button" id="menu-open" aria-label="Open menu" aria-haspopup="dialog"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 3h24M2 12h24M2 21h24" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></button>
-  </div>
-</header>
-
-<!-- 手機版側邊選單 -->
-<dialog class="drawer" id="menu" aria-label="Menu">
-  <div class="drawer-inner">
-    <div class="drawer-top">
-      <button class="menu-btn" type="button" id="menu-close" aria-label="Close menu"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 3h24M2 12h24M2 21h24" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></button>
-      <span>Menu</span>
-    </div>
-    <ul class="nav-links">
-      <li><a href="about.html" aria-current="page">About</a></li>
-      <li><a href="research.html">Research</a></li>
-      <li><a href="teaching.html">Teaching</a></li>
-      <li><a href="files/CV.pdf">CV</a></li>
+    <ul class="contact">
+      <li><a href="mailto:yhjung@uw.edu">yhjung@uw.edu</a></li>
+      <li><a href="https://scholar.google.com/citations?user=OOZUirQAAAAJ">Google Scholar</a></li>
+      <li><a href="https://evans.uw.edu/profile/yu-heng-jung/">Evans School profile</a></li>
     </ul>
-  </div>
-</dialog>
+  </header>
 
-<main class="page">
-  <h1 class="visually-hidden">About</h1>
+  <main id="content" class="content">
+    <h1>About</h1>
 
-  <!-- 個人照：建議 570 × 602 以上 -->
-  <img class="portrait" src="images/portrait.jpg" alt="Portrait of Yu-Heng Jung" width="285" height="301">
+    <div class="bio">
+      <!-- 個人照：images/portrait.jpg -->
+      <div class="portrait"><img src="images/portrait.jpg" alt="Portrait of Yu-Heng Jung" width="600" height="600"></div>
+      <div>
+        <p class="lead">I am a Ph.D. candidate in Public Policy and Management at the Daniel J. Evans School of Public Policy and Governance, University of Washington.</p>
+        <p>I am interested in how rapidly evolving technology and human-centered design affect administration, governance, and society. My work focuses on bureaucratic responsiveness and professionalism, the digital transformation of government, the role of social media in political polarization, and social equity. I use panel data analysis, text analysis, and case studies.</p>
+        <p>My publications have appeared in <cite>Information, Communication &amp; Society</cite>, <cite>International Public Management Journal</cite>, <cite>Local Government Studies</cite>, and <cite>Policy Studies Journal</cite>.</p>
+        <p>Before my doctoral studies, I worked as a research assistant at the Taiwan E-Governance Research Center.</p>
+      </div>
+    </div>
 
-  <p><strong>Yu-Heng Jung</strong> is a Ph.D. candidate in Public Policy and Management at the Daniel J. Evans School of Public Policy and Governance, University of Washington.</p>
+    <h2>Education</h2>
+    <ul class="rows">
+      <li>
+        <span class="when">2023–present</span>
+        <div><h3>Ph.D. in Public Policy and Management</h3><p>University of Washington, Seattle</p></div>
+      </li>
+      <li>
+        <span class="when">2023</span>
+        <div><h3>Master of Public Affairs, Policy Analysis</h3><p>Indiana University, Bloomington</p></div>
+      </li>
+      <li>
+        <span class="when">2019</span>
+        <div><h3>Master of Public Administration</h3><p>National Chengchi University, Taipei</p></div>
+      </li>
+      <li>
+        <span class="when">2014</span>
+        <div><h3>Bachelor of Arts in History</h3><p>Soochow University, Taipei</p></div>
+      </li>
+    </ul>
+  </main>
 
-  <p><strong>His research</strong> looks at how rapidly evolving technology and human-centered design affect administration, governance, and society. He focuses on bureaucratic responsiveness and professionalism, the digital transformation of government, the role of social media in political polarization, and social equity.</p>
-
-  <p><strong>His methods</strong> include panel data analysis, text analysis, and case studies.</p>
-
-  <p><strong>His publications</strong> have appeared in <em>Information, Communication &amp; Society</em>, <em>International Public Management Journal</em>, <em>Local Government Studies</em>, and <em>Policy Studies Journal</em>.</p>
-
-  <p><strong>Before joining the Evans School,</strong> he earned a Master of Public Affairs from Indiana University Bloomington and a Master of Public Administration from National Chengchi University, and worked as a research assistant at the Taiwan E-Governance Research Center.</p>
-
-  <ul class="contact">
-    <li><a href="https://evans.uw.edu/profile/yu-heng-jung/" aria-label="Evans School profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10.5a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></a></li>
-    <li><a href="mailto:yhjung@uw.edu" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4" width="21" height="16" rx="2"/><path d="m2 7.5 10 7 10-7"/></svg></a></li>
-    <li><a href="https://scholar.google.com/citations?user=OOZUirQAAAAJ" aria-label="Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 .8 9.500 12 16l9-5.200V17h2V9.500z"/><path d="M5 13.800V18c0 1.700 3.200 3.300 7 3.300s7-1.600 7-3.300v-4.200l-7 4z"/></svg></a></li>
-  </ul>
-</main>
-
-<script src="menu.js"></script>
+</div>
 </body>
 </html>
