@@ -16,7 +16,7 @@
   --font-text: "Alegreya Sans", "PingFang TC", "Microsoft JhengHei", "Gill Sans", sans-serif;
   --text-size: 20px;    /* 內文字級 */
 
-  --panel-width: 290px;     /* 內頁左側欄寬度 */
+  --page-width: 800px;      /* 內頁內容最大寬度 */
 
   --hero-position: 82%;     /* 首頁大圖上下裁切位置：0% 看最上面，100% 看最下面 */
   --hero-shade: .32;        /* 首頁大圖變暗程度：0 不變暗，1 全黑 */
@@ -39,19 +39,21 @@ a { color: inherit; }
 .skip { position: absolute; left: -999px; z-index: 2; padding: 10px 16px; background: var(--paper); }
 .skip:focus { left: 10px; top: 10px; }
 
-/* ---------- 左側欄 ---------- */
-.layout { display: grid; grid-template-columns: var(--panel-width) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
-.panel { --pad: 34px; position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 44px; padding: 44px 0 34px var(--pad); background: var(--hue); }
+/* ---------- 內頁的頁首色帶與頁尾 ---------- */
+/* 色帶滿版，裡面的文字和下方內容對齊同一欄 */
+.panel, .content, footer { padding-inline: max(24px, calc((100% - var(--page-width)) / 2)); }
+.panel { padding-top: 26px; background: var(--hue); }
 .name { display: block; font: 500 38px/1 var(--font-title); letter-spacing: -.01em; text-decoration: none; }
-.role { margin-top: 14px; padding-right: var(--pad); font-size: 17px; line-height: 1.4; }
+.role { margin-top: 8px; font-size: 17px; line-height: 1.4; }
 
-/* 選單：目前所在的頁面會變成內容區的底色，像書籤一樣連到右邊 */
-.panel nav a { display: block; margin-left: calc(var(--pad) * -1); padding: 8px 20px 9px var(--pad); font-size: 21px; font-weight: 500; line-height: 1.3; text-decoration: none; }
+/* 選單：目前所在的頁面會變成內容區的底色，像書籤一樣連到下方 */
+.panel nav ul { display: flex; margin: 22px -14px 0; }
+.panel nav a { display: block; padding: 9px 14px 10px; font-size: 19px; font-weight: 500; line-height: 1.3; text-decoration: none; white-space: nowrap; }
 .panel nav a:hover { background: rgb(255 255 255 / .22); }
 .panel nav a[aria-current] { background: var(--paper); font-weight: 700; }
 .panel nav small { margin-left: 4px; font-size: 14px; font-weight: 400; }
 
-.contact { margin-top: auto; padding-right: 20px; font-size: 17px; line-height: 1.75; }
+.contact { display: flex; flex-wrap: wrap; gap: 4px 26px; padding: 22px 0 40px; border-top: 1px solid var(--line); font-size: 18px; }
 .contact a { text-decoration-thickness: 1px; text-decoration-color: rgb(50 55 60 / .4); text-underline-offset: 4px; }
 .contact a:hover { text-decoration-color: currentColor; }
 
@@ -89,9 +91,9 @@ a { color: inherit; }
 }
 
 /* ---------- 內頁 ---------- */
-.content { max-width: 900px; padding: 64px clamp(28px, 6vw, 84px) 96px; }
-.content h1 { margin-bottom: 40px; font: 500 58px/1 var(--font-title); letter-spacing: -.015em; }
-.content h2 { margin: 60px 0 8px; font: 600 27px/1.25 var(--font-title); }
+.content { padding-block: 40px 56px; }
+.content h1 { margin-bottom: 28px; font: 500 46px/1 var(--font-title); letter-spacing: -.015em; }
+.content h2 { margin: 46px 0 8px; font: 600 27px/1.25 var(--font-title); }
 .content h3 { font: 500 23px/1.32 var(--font-title); text-wrap: pretty; }
 .content h3 a { text-decoration-color: var(--hue); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .content h3 a:hover { text-decoration-color: currentColor; }
@@ -106,14 +108,14 @@ cite { font-style: italic; }
 .rows h3 + p { margin-top: 7px; }
 
 /* About */
-.bio { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; align-items: start; }
+.bio { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; align-items: start; }
 .portrait { background: color-mix(in srgb, var(--hue) 34%, white); }
 .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; mix-blend-mode: multiply; }   /* 讓照片的白底融入底色 */
 .bio p + p { margin-top: 18px; }
 .lead { font: 500 25px/1.4 var(--font-title); }
 
 /* Research */
-.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.themes { display: grid; gap: 16px; }
 .themes section { padding: 24px 26px 28px; background: color-mix(in srgb, var(--hue) 38%, var(--paper)); }
 .content .themes h2 { margin: 0 0 10px; font-size: 24px; }
 .themes p { font-size: 19px; line-height: 1.45; }
@@ -134,24 +136,7 @@ cite { font-style: italic; }
 figcaption { margin-top: 8px; color: var(--soft); font-size: 18px; }
 blockquote { margin-top: 60px; padding: 40px; background: color-mix(in srgb, var(--hue) 38%, var(--paper)); font: italic 500 32px/1.3 var(--font-title); }
 
-/* ---------- 平板與手機 ---------- */
-@media (max-width: 1080px) {
-  .themes { grid-template-columns: 1fr; }
-  .bio { grid-template-columns: 180px minmax(0, 1fr); gap: 28px; }
-}
-@media (max-width: 860px) {
-  .layout { display: block; }
-  .panel { --pad: 24px; position: static; height: auto; gap: 22px; padding: 26px 0 0; }
-  .who { padding-left: var(--pad); }
-  .role { margin-top: 8px; }
-  .panel nav ul { display: flex; padding-left: calc(var(--pad) - 14px); }
-  .panel nav a { margin: 0; padding: 9px 14px 10px; font-size: 19px; }
-  .contact { display: none; }
-
-  .content { padding: 40px 24px 64px; }
-  .content h1 { margin-bottom: 28px; font-size: 46px; }
-  .content h2 { margin-top: 46px; }
-}
+/* ---------- 手機 ---------- */
 @media (max-width: 560px) {
   .bio { grid-template-columns: 1fr; }
   .portrait { width: 200px; }
@@ -163,17 +148,15 @@ blockquote { margin-top: 60px; padding: 40px; background: color-mix(in srgb, var
   .photos { columns: 1; }
 }
 
-/* 換頁時左側欄平順變色、變寬（不支援的瀏覽器會直接換頁） */
+@media (max-width: 370px) {
+  .panel nav ul { margin-inline: -8px; }
+  .panel nav a { padding-inline: 8px; }
+  .panel nav small { display: none; }
+}
+
+/* 換頁時色帶平順變色（不支援的瀏覽器會直接換頁） */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .panel { view-transition-name: panel; }
   ::view-transition-group(panel) { animation-duration: .35s; }
-}
-@media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
-  .panel { view-transition-name: none; }
-}
-
-@media print {
-  .layout { display: block; }
-  .panel { position: static; height: auto; }
 }
