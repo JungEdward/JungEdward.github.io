@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;1,500&amp;family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body class="research">
 <a class="skip" href="#content">Skip to content</a>
@@ -32,20 +32,63 @@
   <main id="content" class="content">
     <h1>Research</h1>
 
-    <div class="themes">
-      <section>
-        <h2>Digital government and public organizations</h2>
-        <p>How digital technology, human-centered design, and innovation change the way public agencies work and respond to citizens.</p>
-      </section>
-      <section>
-        <h2>Policy process and political communication</h2>
-        <p>How policy narratives, social media, and media channels shape policy debates and political polarization.</p>
-      </section>
-    </div>
+    <!-- 研究領域圖：要改名稱，直接改下面 <text> 裡的文字；aria-label 是給螢幕報讀軟體的說明，記得一起改 -->
+    <svg class="venn" viewBox="-284 -350 568 544" role="img" aria-label="Venn diagram of three research areas. Technology &amp; Design and Public Management overlap in Digital Government. Technology &amp; Design and Policy Process overlap in Political Communication. Public Management and Policy Process overlap in State-Citizen Interactions. All three meet in Human-Centered Governance.">
+      <circle class="venn-tech" cx="0" cy="-156" r="190"/>
+      <circle class="venn-management" cx="-90" cy="0" r="190"/>
+      <circle class="venn-policy" cx="90" cy="0" r="190"/>
+      <path class="venn-center" d="M0 -167A190 190 0 0 1 99.6 5.5A190 190 0 0 1 -99.6 5.5A190 190 0 0 1 0 -167Z"/>
 
-    <p class="topics"><strong>Topics:</strong> public management, digital government, organizational theory, state-citizen interactions, public sector innovation, policy process, political communication</p>
+      <g class="venn-area">
+        <text x="0" y="-270">Technology<tspan x="0" dy="30">&amp; Design</tspan></text>
+        <text x="-182" y="52">Public<tspan x="-182" dy="30">Management</tspan></text>
+        <text x="182" y="52">Policy<tspan x="182" dy="30">Process</tspan></text>
+      </g>
+      <g class="venn-overlap">
+        <text x="-108" y="-158">Digital<tspan x="-114" dy="25">Government</tspan></text>
+        <text x="106" y="-158">Political<tspan x="116" dy="25">Communication</tspan></text>
+        <text x="0" y="70">State-Citizen<tspan x="0" dy="25">Interactions</tspan></text>
+      </g>
+      <text class="venn-core" x="0" y="-57">Human-Centered<tspan x="0" dy="27">Governance</tspan></text>
+    </svg>
 
-    <h2>Journal articles</h2>
+    <!-- 博士論文 -->
+    <section class="dissertation">
+      <h2>Dissertation</h2>
+      <p class="lead">Learning While Governing: Human-Centered Capacity Building for Responsive and Effective Governance</p>
+      <ul class="rows">
+        <li>
+          <span class="when">Overarching research question</span>
+          <p>How and under what conditions do the knowledge and practices generated through governing strengthen government capacity and improve governance outcomes?</p>
+        </li>
+        <li>
+          <span class="when">Argument</span>
+          <p>Capacity building in government requires a problem-driven process involving human-centered design, experimental iteration, and broad public engagement <span class="nb">(Andrews et al., 2017)</span>.</p>
+        </li>
+        <li>
+          <span class="when">Goal</span>
+          <p>To examine whether and how human-centered approaches translate learning while governing into stronger government capacity across three levels of governance.</p>
+        </li>
+      </ul>
+
+      <h3>Three empirical chapters</h3>
+      <ul class="rows chapters">
+        <li>
+          <span class="when">Project level</span>
+          <p><strong>Chapter 1</strong> investigates under what conditions learning through adaptive implementation improves project performance.</p>
+        </li>
+        <li>
+          <span class="when">Organizational level</span>
+          <p><strong>Chapter 2</strong> explores how learning from innovation activities becomes enduring organizational knowledge.</p>
+        </li>
+        <li>
+          <span class="when">Societal level</span>
+          <p><strong>Chapter 3</strong> examines whether and how positive administrative experiences reshape citizens’ trust in government.</p>
+        </li>
+      </ul>
+    </section>
+
+    <h2>Publications</h2>
     <!-- 每一篇論文是一個 <li>：要增加就複製一段，最新的放最上面 -->
     <ul class="rows">
       <li>
