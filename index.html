@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yu-Heng Jung</title>
+  <meta name="description" content="Yu-Heng Jung, Ph.D. Candidate in Public Policy and Management at the University of Washington.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&amp;family=Sumana:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-name" href="index.html">YU-HENG JUNG</a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="files/CV.pdf">CV</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" type="button" id="menu-open" aria-label="Open menu" aria-haspopup="dialog"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 3h24M2 12h24M2 21h24" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<!-- 手機版側邊選單 -->
+<dialog class="drawer" id="menu" aria-label="Menu">
+  <div class="drawer-inner">
+    <div class="drawer-top">
+      <button class="menu-btn" type="button" id="menu-close" aria-label="Close menu"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 3h24M2 12h24M2 21h24" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></button>
+      <span>Menu</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="teaching.html">Teaching</a></li>
+      <li><a href="files/CV.pdf">CV</a></li>
+    </ul>
+  </div>
+</dialog>
+
+<main>
+  <section class="hero">
+    <!-- 首頁大圖：換成你的校園照片，建議 1920 × 1080 -->
+    <img src="images/hero.svg" alt="" width="1920" height="1080" fetchpriority="high">
+    <div class="hero-text">
+      <h1>YU-HENG JUNG</h1>
+      <p>Ph.D. Candidate | University of Washington</p>
+    </div>
+  </section>
+</main>
+
+<script src="menu.js"></script>
+</body>
+</html>
