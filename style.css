@@ -1,11 +1,18 @@
 /* ========== 想微調，先改這一區 ========== */
 :root {
   /* 莫蘭迪色盤：內頁每一頁一個主色 */
-  --blue: #a3b0b8;      /* 灰藍（研究領域圖） */
   --rose: #c6ada6;      /* About：灰粉 */
   --sage: #abb5a4;      /* Research：灰綠 */
   --sand: #cbbfab;      /* Teaching：灰沙 */
   --mauve: #b7acb6;     /* Life：灰紫 */
+
+  /* 研究領域圖：三個圓，以及兩兩交集的顏色 */
+  --venn-tech: #a9c2d9;                 /* Technology & Design：灰藍 */
+  --venn-management: #ebcf94;           /* Public Management：赭黃 */
+  --venn-policy: #e3b0a8;               /* Policy Process：玫瑰 */
+  --venn-tech-management: #a7a88c;      /* Digital Government：灰綠 */
+  --venn-tech-policy: #b1a3ab;          /* Political Communication：灰紫 */
+  --venn-management-policy: #d6996e;    /* State-Citizen Interactions：陶土 */
 
   --paper: #efeeeb;     /* 內容區底色 */
   --line: #d3d0ca;      /* 分隔線 */
@@ -117,11 +124,14 @@ cite { font-style: italic; }
 
 /* Research：三個圓的研究領域圖 */
 .venn { display: block; width: 100%; max-width: 600px; margin: 0 auto; text-anchor: middle; }
-.venn circle { fill-opacity: .62; stroke: var(--paper); stroke-width: 2; }
-.venn-tech { fill: var(--blue); }
-.venn-management { fill: var(--sage); }
-.venn-policy { fill: var(--rose); }
-.venn-center { fill: var(--soft); stroke: var(--paper); stroke-width: 2; }
+.venn circle, .venn path { stroke: var(--paper); stroke-width: 2.5; }
+.venn-tech { fill: var(--venn-tech); }
+.venn-management { fill: var(--venn-management); }
+.venn-policy { fill: var(--venn-policy); }
+.venn-tech-management { fill: var(--venn-tech-management); }
+.venn-tech-policy { fill: var(--venn-tech-policy); }
+.venn-management-policy { fill: var(--venn-management-policy); }
+.venn-center { fill: var(--soft); }
 .venn text { fill: var(--ink); }
 .venn-area { font: 600 27px var(--font-title); }
 .venn-overlap { font: 500 21px var(--font-text); }
